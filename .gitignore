@@ -1,0 +1,5 @@
+node_modules/
+database/restaurant.db
+database/data.json
+backend/gateway-config.json
+.env

@@ -1,0 +1,66 @@
+{
+  "_env_variables": {
+    "BKASH_APP_KEY": "bKash merchant onboarding e paoa App Key",
+    "BKASH_APP_SECRET": "bKash App Secret",
+    "BKASH_MERCHANT_NUMBER": "Apnar merchant bKash number",
+    "BKASH_MODE": "sandbox othoba live",
+    "BKASH_PASSWORD": "bKash API password",
+    "BKASH_USERNAME": "bKash API username",
+    "NAGAD_MERCHANT_ID": "Nagad merchant ID",
+    "NAGAD_MERCHANT_NUMBER": "Apnar merchant Nagad number",
+    "NAGAD_MODE": "sandbox othoba live",
+    "NAGAD_PRIVATE_KEY": "Apnar merchant private key",
+    "NAGAD_PUBLIC_KEY": "Nagad PG public key",
+    "SSLCOMMERZ_MODE": "sandbox othoba live",
+    "SSLCOMMERZ_STORE_ID": "SSLCommerz merchant panel theke paoa Store ID",
+    "SSLCOMMERZ_STORE_PASSWORD": "SSLCommerz Store Password",
+    "STRIPE_MODE": "sandbox othoba live",
+    "STRIPE_PUBLISHABLE_KEY": "Stripe pk_live_... / pk_test_...",
+    "STRIPE_SECRET_KEY": "Stripe sk_live_... / sk_test_... (kokhono share korben na)",
+    "WHATSAPP_BUSINESS_PHONE_NUMBER_ID": "Meta WhatsApp Business Cloud API theke paoa Phone Number ID (shudhu auto-send er jonno)",
+    "WHATSAPP_BUSINESS_ACCESS_TOKEN": "Meta WhatsApp Business Cloud API access token (kokhono share/GitHub/zip e pathaben na)",
+    "WHATSAPP_BUSINESS_TEMPLATE_ORDER_CONFIRMED": "Meta te approve kora template er nam, jemon order_confirmed"
+  },
+  "_note": "Eta EXAMPLE file. Real key ekhane likhben na. Best holo environment variable use kora (README.md dekhun), othoba Admin Panel > Payments > Gateway Settings theke save kora. Live key kokhono GitHub/zip e pathaben na.",
+  "bkash": {
+    "appKey": "YOUR_APP_KEY",
+    "appSecret": "YOUR_APP_SECRET",
+    "enabled": true,
+    "merchantNumber": "01XXXXXXXXX",
+    "mode": "sandbox",
+    "password": "YOUR_PASSWORD",
+    "username": "YOUR_USERNAME"
+  },
+  "nagad": {
+    "enabled": true,
+    "merchantId": "YOUR_MERCHANT_ID",
+    "merchantNumber": "01XXXXXXXXX",
+    "mode": "sandbox",
+    "privateKey": "YOUR_PRIVATE_KEY",
+    "publicKey": "YOUR_PG_PUBLIC_KEY"
+  },
+  "sslcommerz": {
+    "enabled": true,
+    "mode": "sandbox",
+    "storeId": "YOUR_STORE_ID",
+    "storePassword": "YOUR_STORE_PASSWORD"
+  },
+  "stripe": {
+    "enabled": true,
+    "mode": "sandbox",
+    "publishableKey": "pk_test_...",
+    "secretKey": "sk_test_..."
+  },
+  "whatsapp": {
+    "_note": "Click-to-chat (wa.me) er jonno ekhane kichui lagbe na - Admin Panel > WhatsApp Settings e restaurant er number bosalei hobe. Nicher gulo shudhu Meta Business API diye auto-send chaile.",
+    "businessPhoneNumberId": "YOUR_PHONE_NUMBER_ID",
+    "businessAccessToken": "YOUR_ACCESS_TOKEN",
+    "approvedTemplates": {
+      "order_confirmed": "order_confirmed",
+      "preparing": "order_preparing",
+      "on_the_way": "order_on_the_way",
+      "delivered": "order_delivered",
+      "reservation": "table_reservation"
+    }
+  }
+}
