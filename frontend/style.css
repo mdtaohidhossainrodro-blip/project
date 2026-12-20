@@ -236,3 +236,50 @@ footer { text-align: center; padding: 26px 14px 34px; color: #92400e; font-weigh
 .wa-float span{font-size:15px}
 .wa-float.unset{background:#9ca3af;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 .wa-template{width:100%;min-height:74px}
+
+/* dokaner nijer style */
+:root{--bg:#faf6ef;--surface:#fffdf8;--surface2:#f3ead9;--ink:#2b2118;--muted:#7c6a58;--brand:#14532d;--brand2:#b3401e;--amber:#d97706;--line:#e5d9c3;--shadow:0 2px 10px rgba(80,50,10,.07);--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1512;--surface:#241d17;--surface2:#2e251c;--ink:#f3e9d7;--muted:#b3a08a;--line:#3d3226}}
+body{line-height:1.55}
+header{background:#14532d;box-shadow:none}
+.logo{font-family:'Hind Siliguri',sans-serif;font-weight:700;letter-spacing:.2px}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:8px;font-weight:600}
+nav button.active{background:#fff;color:#14532d;border-color:#fff}
+nav button.pay{background:#b3401e;border-color:#b3401e}
+main{max-width:1120px}
+.hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:26px;grid-template-columns:1fr 1.05fr}
+.hero h1{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:clamp(1.65rem,4vw,2.5rem)}
+.hero p{color:var(--muted);opacity:1}
+.heroimg{grid-template-columns:1fr}
+.heroimg img{height:300px;border:none;border-radius:10px}
+.heroimg img:nth-child(n+2){display:none}
+.heroimg img:first-child{height:300px}
+.btn{border-radius:9px;box-shadow:none;font-weight:600}
+.btn.amber{background:#b3401e;color:#fff}
+h2.sec{font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:1.45rem;margin:30px 0 6px}
+.secsub{color:var(--muted);margin-bottom:14px;font-size:.95rem}
+.infostrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.infostrip div{padding:14px 18px;border-right:1px solid var(--line)}
+.infostrip div:last-child{border-right:none}
+.infostrip b{display:block;margin-bottom:2px}
+.infostrip span{color:var(--muted);font-size:.92rem}
+@media(max-width:700px){.infostrip div{border-right:none;border-bottom:1px solid var(--line)}.infostrip div:last-child{border-bottom:none}}
+.chip{border:1px solid var(--line);border-radius:8px;font-weight:600}
+.card{box-shadow:none}
+.card img{height:190px}
+.price{color:var(--ink);font-weight:700}
+.tag{background:var(--surface2);color:var(--muted);border-radius:6px}
+.bestbadge{background:#14532d;color:#fff;border-radius:6px}
+.heartbtn{width:36px;height:36px;font-size:.95rem;box-shadow:none;border:1px solid var(--line)}
+.panel{box-shadow:none}
+.stat{background:var(--surface2)!important;color:var(--ink);border:1px solid var(--line)}
+.stat b{font-family:'Hind Siliguri',sans-serif}
+.loyaltycard,.procard{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.loyaltycard .pts{font-family:'Hind Siliguri',sans-serif}
+.tierbadge{background:#14532d;color:#fff}
+footer{background:#14532d;color:#dcefe2;text-align:left}
+footer .fwrap{max-width:1120px;margin:auto;line-height:1.7}
+.bigpay{background:#b3401e;border-radius:10px}
+.ccard{background:#334155;box-shadow:none;border-radius:14px}
+.gwcard{border:1px solid var(--line);box-shadow:none}
+details.nutri{background:transparent;padding:4px 0}

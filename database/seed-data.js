@@ -13,45 +13,45 @@ const categories = [
 
 const menuItems = [
   // Biryani & Rice
-  { id: 1, categoryId: 1, nameEn: "Chicken Biryani", nameBn: "চিকেন বিরিয়ানি", price: 220, oldPrice: 260, rating: 4.8, timeMins: 30, spicy: true, veg: false, available: true, icon: "🍛", description: "Fragrant basmati rice with juicy chicken, egg and salad." },
-  { id: 2, categoryId: 1, nameEn: "Beef Tehari", nameBn: "বিফ তেহারি", price: 280, oldPrice: 320, rating: 4.9, timeMins: 35, spicy: true, veg: false, available: true, icon: "🥘", description: "Old Dhaka style beef tehari with mustard oil flavour." },
-  { id: 3, categoryId: 1, nameEn: "Mutton Kacchi Biryani", nameBn: "মাটন কাচ্চি বিরিয়ানি", price: 420, oldPrice: 480, rating: 4.9, timeMins: 45, spicy: true, veg: false, available: true, icon: "🍖", description: "Slow cooked mutton kacchi with potato and borhani combo option." },
-  { id: 4, categoryId: 1, nameEn: "Chicken Fried Rice", nameBn: "চিকেন ফ্রাইড রাইস", price: 240, oldPrice: 0, rating: 4.6, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍚", description: "Wok tossed rice with chicken, egg and mixed vegetables." },
-  { id: 5, categoryId: 1, nameEn: "Vegetable Khichuri", nameBn: "সবজি খিচুড়ি", price: 150, oldPrice: 180, rating: 4.5, timeMins: 20, spicy: false, veg: true, available: true, icon: "🥗", description: "Light moong dal khichuri with seasonal vegetables." },
+   { id: 1, categoryId: 1, nameEn: "Chicken Biryani", nameBn: "চিকেন বিরিয়ানি", price: 180, oldPrice: 0, rating: 4.8, timeMins: 30, spicy: true, veg: false, available: true, icon: "🍛", description: "Polao chal, murgi, dim ar salad. Sathe borhani nile bhalo lage." },
+   { id: 2, categoryId: 1, nameEn: "Beef Tehari", nameBn: "বিফ তেহারি", price: 220, oldPrice: 0, rating: 4.9, timeMins: 35, spicy: true, veg: false, available: true, icon: "🥘", description: "Gorur mangsho diye tehari, sorishar teler ghran ache." },
+   { id: 3, categoryId: 1, nameEn: "Mutton Kacchi Biryani", nameBn: "মাটন কাচ্চি বিরিয়ানি", price: 350, oldPrice: 0, rating: 4.9, timeMins: 45, spicy: true, veg: false, available: true, icon: "🍖", description: "Khasir mangsho ar alu diye kacchi. Shukrobar-e taratari shesh hoye jay." },
+   { id: 4, categoryId: 1, nameEn: "Chicken Fried Rice", nameBn: "চিকেন ফ্রাইড রাইস", price: 200, oldPrice: 0, rating: 4.6, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍚", description: "Murgi, dim ar sobji diye fried rice." },
+   { id: 5, categoryId: 1, nameEn: "Vegetable Khichuri", nameBn: "সবজি খিচুড়ি", price: 120, oldPrice: 0, rating: 4.5, timeMins: 20, spicy: false, veg: true, available: true, icon: "🥗", description: "Mug daler khichuri, sathe dim bhaji." },
 
   // Burger & Fast Food
-  { id: 6, categoryId: 2, nameEn: "Smoky Chicken Burger", nameBn: "স্মোকি চিকেন বার্গার", price: 199, oldPrice: 249, rating: 4.7, timeMins: 20, spicy: true, veg: false, available: true, icon: "🍔", description: "Grilled chicken patty, cheese, smoky sauce and fries." },
-  { id: 7, categoryId: 2, nameEn: "Beef Cheese Burger", nameBn: "বিফ চিজ বার্গার", price: 299, oldPrice: 349, rating: 4.8, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍔", description: "Double cheese beef burger with caramelised onion." },
-  { id: 8, categoryId: 2, nameEn: "Crispy Fried Chicken (2 pc)", nameBn: "ক্রিসপি ফ্রাইড চিকেন", price: 260, oldPrice: 300, rating: 4.7, timeMins: 25, spicy: true, veg: false, available: true, icon: "🍗", description: "Crunchy fried chicken with house spice mix." },
-  { id: 9, categoryId: 2, nameEn: "Chicken Shawarma", nameBn: "চিকেন শাওয়ারমা", price: 180, oldPrice: 220, rating: 4.6, timeMins: 15, spicy: false, veg: false, available: true, icon: "🌯", description: "Garlic sauce, chicken strips and pickles in soft wrap." },
-  { id: 10, categoryId: 2, nameEn: "Loaded French Fries", nameBn: "লোডেড ফ্রেঞ্চ ফ্রাই", price: 160, oldPrice: 0, rating: 4.5, timeMins: 15, spicy: false, veg: true, available: true, icon: "🍟", description: "Cheese sauce, jalapeno and chicken bits on crispy fries." },
+   { id: 6, categoryId: 2, nameEn: "Smoky Chicken Burger", nameBn: "স্মোকি চিকেন বার্গার", price: 150, oldPrice: 170, rating: 4.7, timeMins: 20, spicy: true, veg: false, available: true, icon: "🍔", description: "Chicken patty, cheese ar nijeder sauce." },
+   { id: 7, categoryId: 2, nameEn: "Beef Cheese Burger", nameBn: "বিফ চিজ বার্গার", price: 220, oldPrice: 0, rating: 4.8, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍔", description: "Gorur mangshor patty, cheese ar peyaj." },
+   { id: 8, categoryId: 2, nameEn: "Crispy Fried Chicken (2 pc)", nameBn: "ক্রিসপি ফ্রাইড চিকেন", price: 220, oldPrice: 0, rating: 4.7, timeMins: 25, spicy: true, veg: false, available: true, icon: "🍗", description: "2 piece crispy chicken, sathe sauce." },
+   { id: 9, categoryId: 2, nameEn: "Chicken Shawarma", nameBn: "চিকেন শাওয়ারমা", price: 150, oldPrice: 0, rating: 4.6, timeMins: 15, spicy: false, veg: false, available: true, icon: "🌯", description: "Murgi ar garlic sauce diye shawarma." },
+   { id: 10, categoryId: 2, nameEn: "Loaded French Fries", nameBn: "লোডেড ফ্রেঞ্চ ফ্রাই", price: 120, oldPrice: 0, rating: 4.5, timeMins: 15, spicy: false, veg: true, available: true, icon: "🍟", description: "Cheese sauce diye french fry." },
 
   // Pizza & Pasta
-  { id: 11, categoryId: 3, nameEn: "Chicken Cheese Pizza (10 inch)", nameBn: "চিকেন চিজ পিজ্জা", price: 549, oldPrice: 649, rating: 4.8, timeMins: 35, spicy: false, veg: false, available: true, icon: "🍕", description: "Mozzarella loaded pizza with grilled chicken and capsicum." },
-  { id: 12, categoryId: 3, nameEn: "Beef Pepperoni Pizza (10 inch)", nameBn: "বিফ পেপারনি পিজ্জা", price: 699, oldPrice: 799, rating: 4.9, timeMins: 35, spicy: true, veg: false, available: true, icon: "🍕", description: "Beef pepperoni, mozzarella and oregano." },
-  { id: 13, categoryId: 3, nameEn: "Veggie Delight Pizza (8 inch)", nameBn: "ভেজি ডিলাইট পিজ্জা", price: 399, oldPrice: 0, rating: 4.4, timeMins: 30, spicy: false, veg: true, available: true, icon: "🍕", description: "Mushroom, sweet corn, capsicum and onion." },
-  { id: 14, categoryId: 3, nameEn: "Creamy Chicken Pasta", nameBn: "ক্রিমি চিকেন পাস্তা", price: 320, oldPrice: 370, rating: 4.7, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍝", description: "White sauce pasta with chicken and parmesan sprinkle." },
-  { id: 15, categoryId: 3, nameEn: "Spicy Naga Pasta", nameBn: "স্পাইসি নাগা পাস্তা", price: 340, oldPrice: 0, rating: 4.6, timeMins: 25, spicy: true, veg: false, available: true, icon: "🌶️", description: "Naga chilli kick for spice lovers. Sabdhane khan!" },
+   { id: 11, categoryId: 3, nameEn: "Chicken Cheese Pizza (10 inch)", nameBn: "চিকেন চিজ পিজ্জা", price: 450, oldPrice: 500, rating: 4.8, timeMins: 35, spicy: false, veg: false, available: true, icon: "🍕", description: "10 inch, murgi ar mozzarella cheese." },
+   { id: 12, categoryId: 3, nameEn: "Beef Pepperoni Pizza (10 inch)", nameBn: "বিফ পেপারনি পিজ্জা", price: 550, oldPrice: 0, rating: 4.9, timeMins: 35, spicy: true, veg: false, available: true, icon: "🍕", description: "10 inch, beef pepperoni ar cheese." },
+   { id: 13, categoryId: 3, nameEn: "Veggie Delight Pizza (8 inch)", nameBn: "ভেজি ডিলাইট পিজ্জা", price: 320, oldPrice: 0, rating: 4.4, timeMins: 30, spicy: false, veg: true, available: true, icon: "🍕", description: "8 inch, mashroom, capsicum ar peyaj." },
+   { id: 14, categoryId: 3, nameEn: "Creamy Chicken Pasta", nameBn: "ক্রিমি চিকেন পাস্তা", price: 260, oldPrice: 0, rating: 4.7, timeMins: 25, spicy: false, veg: false, available: true, icon: "🍝", description: "White sauce pasta, murgi diye." },
+   { id: 15, categoryId: 3, nameEn: "Spicy Naga Pasta", nameBn: "স্পাইসি নাগা পাস্তা", price: 280, oldPrice: 0, rating: 4.6, timeMins: 25, spicy: true, veg: false, available: true, icon: "🌶️", description: "Naga morich diye jhal pasta. Jhal khete parle nin." },
 
   // Bangla Thali
-  { id: 16, categoryId: 4, nameEn: "Hilsa Fish Thali", nameBn: "ইলিশ মাছের থালি", price: 450, oldPrice: 520, rating: 4.9, timeMins: 40, spicy: true, veg: false, available: true, icon: "🐟", description: "Ilish bhaja, dal, bhorta, rice and salad - full Bangla thali." },
-  { id: 17, categoryId: 4, nameEn: "Beef Bhuna Thali", nameBn: "বিফ ভুনা থালি", price: 380, oldPrice: 430, rating: 4.8, timeMins: 35, spicy: true, veg: false, available: true, icon: "🍲", description: "Slow beef bhuna with plain rice, dal and bhorta." },
-  { id: 18, categoryId: 4, nameEn: "Chicken Roast Thali", nameBn: "চিকেন রোস্ট থালি", price: 330, oldPrice: 0, rating: 4.7, timeMins: 35, spicy: false, veg: false, available: true, icon: "🍗", description: "Biye-bari style chicken roast with polao and salad." },
-  { id: 19, categoryId: 4, nameEn: "Veg Bhorta Thali", nameBn: "ভর্তা থালি", price: 190, oldPrice: 230, rating: 4.6, timeMins: 25, spicy: true, veg: true, available: true, icon: "🥔", description: "Aloo, begun and shutki-style veg bhorta set with rice and dal." },
+   { id: 16, categoryId: 4, nameEn: "Hilsa Fish Thali", nameBn: "ইলিশ মাছের থালি", price: 380, oldPrice: 0, rating: 4.9, timeMins: 40, spicy: true, veg: false, available: true, icon: "🐟", description: "Ilish bhaja, dal, bhorta, bhat ar salad." },
+   { id: 17, categoryId: 4, nameEn: "Beef Bhuna Thali", nameBn: "বিফ ভুনা থালি", price: 320, oldPrice: 0, rating: 4.8, timeMins: 35, spicy: true, veg: false, available: true, icon: "🍲", description: "Gorur mangsho bhuna, bhat, dal ar bhorta." },
+   { id: 18, categoryId: 4, nameEn: "Chicken Roast Thali", nameBn: "চিকেন রোস্ট থালি", price: 280, oldPrice: 0, rating: 4.7, timeMins: 35, spicy: false, veg: false, available: true, icon: "🍗", description: "Murgi roast, polao ar salad." },
+   { id: 19, categoryId: 4, nameEn: "Veg Bhorta Thali", nameBn: "ভর্তা থালি", price: 150, oldPrice: 0, rating: 4.6, timeMins: 25, spicy: true, veg: true, available: true, icon: "🥔", description: "Aloo bhorta, begun bhorta, dal ar bhat." },
 
   // Kebab & Snacks
-  { id: 20, categoryId: 5, nameEn: "Chicken Tikka Kebab", nameBn: "চিকেন টিক্কা কাবাব", price: 260, oldPrice: 300, rating: 4.8, timeMins: 25, spicy: true, veg: false, available: true, icon: "🍢", description: "Charcoal grilled tikka with mint chutney and naan option." },
-  { id: 21, categoryId: 5, nameEn: "Beef Seekh Kebab", nameBn: "বিফ শিক কাবাব", price: 320, oldPrice: 0, rating: 4.8, timeMins: 30, spicy: true, veg: false, available: true, icon: "🍢", description: "Juicy seekh kebab, onion salad and raita." },
-  { id: 22, categoryId: 5, nameEn: "Chicken Wings (6 pc)", nameBn: "চিকেন উইংস", price: 240, oldPrice: 280, rating: 4.6, timeMins: 20, spicy: true, veg: false, available: true, icon: "🍗", description: "BBQ or hot wings - choose in order note." },
-  { id: 23, categoryId: 5, nameEn: "Vegetable Singara (4 pc)", nameBn: "সবজি সিঙ্গারা", price: 80, oldPrice: 0, rating: 4.5, timeMins: 10, spicy: false, veg: true, available: true, icon: "🥟", description: "Crispy singara with potato and peanut filling." },
-  { id: 24, categoryId: 5, nameEn: "Fuchka Plate", nameBn: "ফুচকা প্লেট", price: 120, oldPrice: 150, rating: 4.7, timeMins: 10, spicy: true, veg: true, available: true, icon: "🫓", description: "Tok, misti and jhal - three flavours in one plate." },
+   { id: 20, categoryId: 5, nameEn: "Chicken Tikka Kebab", nameBn: "চিকেন টিক্কা কাবাব", price: 220, oldPrice: 0, rating: 4.8, timeMins: 25, spicy: true, veg: false, available: true, icon: "🍢", description: "Koylay pora chicken tikka, pudina chatni shoho." },
+   { id: 21, categoryId: 5, nameEn: "Beef Seekh Kebab", nameBn: "বিফ শিক কাবাব", price: 280, oldPrice: 0, rating: 4.8, timeMins: 30, spicy: true, veg: false, available: true, icon: "🍢", description: "Gorur shik kabab, peyaj salad ar raita." },
+   { id: 22, categoryId: 5, nameEn: "Chicken Wings (6 pc)", nameBn: "চিকেন উইংস", price: 200, oldPrice: 0, rating: 4.6, timeMins: 20, spicy: true, veg: false, available: true, icon: "🍗", description: "6 piece wings, BBQ ba jhal — jeta bolben." },
+   { id: 23, categoryId: 5, nameEn: "Vegetable Singara (4 pc)", nameBn: "সবজি সিঙ্গারা", price: 60, oldPrice: 0, rating: 4.5, timeMins: 10, spicy: false, veg: true, available: true, icon: "🥟", description: "4 piece sobji singara." },
+   { id: 24, categoryId: 5, nameEn: "Fuchka Plate", nameBn: "ফুচকা প্লেট", price: 80, oldPrice: 0, rating: 4.7, timeMins: 10, spicy: true, veg: true, available: true, icon: "🫓", description: "Tok-jhal fuchka, 8 piece." },
 
   // Drinks & Dessert
-  { id: 25, categoryId: 6, nameEn: "Borhani", nameBn: "বোরহানি", price: 90, oldPrice: 0, rating: 4.8, timeMins: 5, spicy: true, veg: true, available: true, icon: "🥛", description: "Classic biryani partner, mint and spice yoghurt drink." },
-  { id: 26, categoryId: 6, nameEn: "Cold Coffee", nameBn: "কোল্ড কফি", price: 160, oldPrice: 190, rating: 4.6, timeMins: 10, spicy: false, veg: true, available: true, icon: "🧋", description: "Blended cold coffee with chocolate drizzle." },
-  { id: 27, categoryId: 6, nameEn: "Mango Lassi", nameBn: "আমের লাচ্ছি", price: 150, oldPrice: 0, rating: 4.7, timeMins: 10, spicy: false, veg: true, available: true, icon: "🥭", description: "Thick mango lassi, seasonal mango pulp." },
-  { id: 28, categoryId: 6, nameEn: "Firni Cup", nameBn: "ফিরনি", price: 110, oldPrice: 130, rating: 4.8, timeMins: 5, spicy: false, veg: true, available: true, icon: "🍮", description: "Clay cup firni with pistachio on top." },
-  { id: 29, categoryId: 6, nameEn: "Misti Doi", nameBn: "মিষ্টি দই", price: 100, oldPrice: 0, rating: 4.7, timeMins: 5, spicy: false, veg: true, available: true, icon: "🍯", description: "Bogura style misti doi." }
+   { id: 25, categoryId: 6, nameEn: "Borhani", nameBn: "বোরহানি", price: 60, oldPrice: 0, rating: 4.8, timeMins: 5, spicy: true, veg: true, available: true, icon: "🥛", description: "Biryani-r sathe borhani." },
+   { id: 26, categoryId: 6, nameEn: "Cold Coffee", nameBn: "কোল্ড কফি", price: 120, oldPrice: 0, rating: 4.6, timeMins: 10, spicy: false, veg: true, available: true, icon: "🧋", description: "Thanda coffee, upore chocolate." },
+   { id: 27, categoryId: 6, nameEn: "Mango Lassi", nameBn: "আমের লাচ্ছি", price: 120, oldPrice: 0, rating: 4.7, timeMins: 10, spicy: false, veg: true, available: true, icon: "🥭", description: "Aam diye ghono lacchi. Aamer morshume paben." },
+   { id: 28, categoryId: 6, nameEn: "Firni Cup", nameBn: "ফিরনি", price: 80, oldPrice: 0, rating: 4.8, timeMins: 5, spicy: false, veg: true, available: true, icon: "🍮", description: "Matir bati-te firni." },
+   { id: 29, categoryId: 6, nameEn: "Misti Doi", nameBn: "মিষ্টি দই", price: 80, oldPrice: 0, rating: 4.7, timeMins: 5, spicy: false, veg: true, available: true, icon: "🍯", description: "Mishti doi." }
 ];
 
 const riders = [

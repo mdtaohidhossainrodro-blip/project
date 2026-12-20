@@ -2,18 +2,18 @@
 // Real saved orders/reservations/payments. Payment gateway stays SANDBOX
 // until SSLCommerz merchant keys are added as Worker secrets.
 const MENU = {
- 1:["Chicken Biryani",220],2:["Beef Tehari",280],3:["Mutton Kacchi Biryani",420],
- 4:["Chicken Fried Rice",240],5:["Vegetable Khichuri",150],6:["Smoky Chicken Burger",199],
- 7:["Beef Cheese Burger",299],8:["Crispy Fried Chicken (2 pc)",260],9:["Chicken Shawarma",180],
- 10:["Loaded French Fries",160],11:["Chicken Cheese Pizza (10 inch)",549],
- 12:["Beef Pepperoni Pizza (10 inch)",699],13:["Veggie Delight Pizza (8 inch)",399],
- 14:["Creamy Chicken Pasta",320],15:["Spicy Naga Pasta",340],16:["Hilsa Fish Thali",450],
- 17:["Beef Bhuna Thali",380],18:["Chicken Roast Thali",330],19:["Veg Bhorta Thali",190],
- 20:["Chicken Tikka Kebab",260],21:["Beef Seekh Kebab",320],22:["Chicken Wings (6 pc)",240],
- 23:["Vegetable Singara (4 pc)",80],24:["Fuchka Plate",120],25:["Borhani",90],
- 26:["Cold Coffee",160],27:["Mango Lassi",150],28:["Firni Cup",110],29:["Misti Doi",100],
- 101:["Family Biryani Combo (4 jon)",899],102:["Burger Duo Combo (2 jon)",449],
- 103:["Bangla Thali Juti Combo",749]
+ 1:["Chicken Biryani",180],2:["Beef Tehari",220],3:["Mutton Kacchi Biryani",350],
+ 4:["Chicken Fried Rice",200],5:["Vegetable Khichuri",120],6:["Smoky Chicken Burger",150],
+ 7:["Beef Cheese Burger",220],8:["Crispy Fried Chicken (2 pc)",220],9:["Chicken Shawarma",150],
+ 10:["Loaded French Fries",120],11:["Chicken Cheese Pizza (10 inch)",450],
+ 12:["Beef Pepperoni Pizza (10 inch)",550],13:["Veggie Delight Pizza (8 inch)",320],
+ 14:["Creamy Chicken Pasta",260],15:["Spicy Naga Pasta",280],16:["Hilsa Fish Thali",380],
+ 17:["Beef Bhuna Thali",320],18:["Chicken Roast Thali",280],19:["Veg Bhorta Thali",150],
+ 20:["Chicken Tikka Kebab",220],21:["Beef Seekh Kebab",280],22:["Chicken Wings (6 pc)",200],
+ 23:["Vegetable Singara (4 pc)",60],24:["Fuchka Plate",80],25:["Borhani",60],
+ 26:["Cold Coffee",120],27:["Mango Lassi",120],28:["Firni Cup",80],29:["Misti Doi",80],
+ 101:["Family Biryani Combo (4 jon)",750],102:["Burger Duo Combo (2 jon)",380],
+ 103:["Bangla Thali Juti Combo",650]
 };
 const STATUSES=["new","accepted","preparing","ready","out_for_delivery","delivered","cancelled"];
 let inited=false;
