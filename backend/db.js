@@ -261,7 +261,7 @@ function save() {
   else fs.writeFileSync(jsonFile, JSON.stringify(data, null, 2));
 }
 
-// ---- load on startup ----
+// load on startup
 if (sqliteDb) {
   if (!loadFromSqlite()) save(); // first run: seed boshao
 } else if (fs.existsSync(jsonFile)) {

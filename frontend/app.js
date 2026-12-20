@@ -44,7 +44,7 @@ function toast(text) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-// ---------- language ----------
+// language
 function applyLang() {
   document.querySelectorAll("[data-bn]").forEach((el) => {
     el.textContent = lang === "bn" ? el.dataset.bn : el.dataset.en;
@@ -59,7 +59,7 @@ function toggleLang() {
   renderMenu();
 }
 
-// ---------- views ----------
+// views
 function showView(name) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById("view-" + name).classList.add("active");
@@ -71,7 +71,7 @@ function showView(name) {
   if (name === "qr") loadTables();
 }
 
-// ---------- menu ----------
+// menu
 async function loadCategories() {
   categories = await api("/api/categories");
   renderCategories();
@@ -145,7 +145,7 @@ function renderMenu() {
   }).join("");
 }
 
-// ---------- cart ----------
+// cart
 function saveCart() {
   localStorage.setItem("rfs-cart", JSON.stringify(cart));
   document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
@@ -280,8 +280,8 @@ document.querySelectorAll('input[name="pay"]').forEach((radio) => {
     const box = document.getElementById("payExtra");
     const value = document.querySelector('input[name="pay"]:checked').value;
     if (value === "cod") { box.innerHTML = ""; return; }
-    box.innerHTML = `<p class="sandbox-banner">🔐 Order er por ${GATEWAY_LABELS[value]} gateway checkout khulbe.
-      Sandbox mode e real taka katbe na — test kore dekhte parben.</p>`;
+    box.innerHTML = `<p class="sandbox-banner">Order er por ${GATEWAY_LABELS[value]} gateway checkout khulbe.
+      Test mode e real taka katbe na — test kore dekhte parben.</p>`;
   });
 });
 
@@ -296,7 +296,7 @@ async function loadGatewayOptions() {
         if (radio) radio.disabled = true;
         return;
       }
-      el.textContent = gw.mode === "live" ? "LIVE" : "SANDBOX";
+      el.textContent = gw.mode === "live" ? "LIVE" : "TEST MODE";
       el.classList.toggle("live", gw.mode === "live");
     });
   } catch (e) { /* server na cholle badge khali thakbe */ }
@@ -331,7 +331,7 @@ async function placeOrder(event) {
     if (body.paymentMethod === "cod") {
       msg.className = "msg ok";
       msg.innerHTML = `🎉 Order hoye geche! Order ID: <b>${order.id}</b> · Total ${taka(order.total)}<br>
-        💵 Cash on Delivery — khabar peye taka din. ⏱️ ETA pray ${order.etaMins} min${order.scheduledFor ? " (scheduled)" : ""}.<br>
+        Cash on Delivery — khabar peye taka din. ⏱️ ETA pray ${order.etaMins} min${order.scheduledFor ? " (scheduled)" : ""}.<br>
         <button class="btn primary small" onclick="goTrack('${order.id}')">📦 Order track korun</button>
         <button class="btn whatsapp small" onclick="sendOrderWhatsApp('${order.id}')">💬 WhatsApp-e pathao</button>`;
       toast("🎉 Order " + order.id + " confirmed!");
@@ -354,7 +354,7 @@ function goTrack(orderId) {
 }
 
 
-// ---------- v1.3 WhatsApp ----------
+// v1.3 WhatsApp
 const WA_UNSET_TEXT = "Admin Panel theke WhatsApp number bosao. Admin > WhatsApp Settings e restaurant er WhatsApp number save korun, tarpor WhatsApp button kaj korbe.";
 async function loadWhatsAppInfo() {
   try {
@@ -499,7 +499,7 @@ async function saveWhatsAppSettings() {
   }
 }
 
-// ---------- tracking ----------
+// tracking
 function orderHtml(order) {
   const stepIndex = TRACK_STEPS.indexOf(order.status);
   const steps = order.status === "cancelled"
@@ -520,7 +520,7 @@ function orderHtml(order) {
     ${["unpaid", "failed"].includes(order.paymentStatus) && order.status !== "cancelled"
       ? `<br><button class="btn primary small" onclick="retryPayment('${order.id}')">💳 Pay Now — payment abar korun</button>` : ""}
     ${order.rider ? `<br>🛵 Rider: <b>${esc(order.rider.name)}</b> · ${esc(order.rider.phone)}` : ""}
-    <br>${order.orderType === "dine_in" ? "🍽️ Dine-in Table " + order.tableNo : order.orderType === "pickup" ? "🥡 Pickup" : "🛵 Delivery" + (order.zoneName ? " · " + esc(order.zoneName) : "")}
+    <br>${order.orderType === "dine_in" ? "🍽️ Dine-in Table " + order.tableNo : order.orderType === "pickup" ? "🥡 Pickup" : "Delivery" + (order.zoneName ? " · " + esc(order.zoneName) : "")}
     ${order.scheduledFor ? "<br>⏰ Scheduled: " + new Date(order.scheduledFor).toLocaleString() : ""}
     ${order.etaMins !== null && order.etaMins !== undefined ? "<br>⏱️ ETA: pray <b>" + order.etaMins + " min</b>" : ""}
     ${order.tip ? "<br>🛵 Rider tip: " + taka(order.tip) : ""}
@@ -554,7 +554,7 @@ async function trackOrder(event) {
   }
 }
 
-// ---------- reservation ----------
+// reservation
 async function bookTable(event) {
   event.preventDefault();
   const msg = document.getElementById("rsvMsg");
@@ -581,7 +581,7 @@ async function bookTable(event) {
   }
 }
 
-// ---------- reviews ----------
+// reviews
 async function loadReviews() {
   try {
     const reviews = await api("/api/reviews");
@@ -617,7 +617,7 @@ loadGatewayOptions();
   } catch (err) { toast("⚠️ " + err.message); }
 }
 
-// ---------- admin ----------
+// admin
 async function loadAdmin() {
   try {
     const [stats, orders, menu, reservations] = await Promise.all([
@@ -751,7 +751,7 @@ async function deleteMenuItem(id) {
   } catch (err) { toast("⚠️ " + err.message); }
 }
 
-// ---------- delivery ----------
+// delivery
 async function loadDelivery() {
   try {
     const [riders, orders] = await Promise.all([api("/api/riders"), api("/api/admin/orders")]);
@@ -771,7 +771,7 @@ async function loadDelivery() {
     document.getElementById("kitchenQueue").innerHTML = queue.length ? `
       <table><tr><th>Order</th><th>Type</th><th>Items</th><th>ETA</th><th>Status</th></tr>
       ${queue.map((o) => `<tr><td><b>${o.id}</b></td>
-        <td>${o.orderType === "dine_in" ? "📷 QR Table " + o.tableNo : o.orderType === "pickup" ? "🥡 Pickup" : "🛵 Delivery"}${o.scheduledFor ? "<br><small>⏰ " + new Date(o.scheduledFor).toLocaleString() + "</small>" : ""}</td>
+        <td>${o.orderType === "dine_in" ? "QR Table " + o.tableNo : o.orderType === "pickup" ? "🥡 Pickup" : "Delivery"}${o.scheduledFor ? "<br><small>⏰ " + new Date(o.scheduledFor).toLocaleString() + "</small>" : ""}</td>
         <td>${o.items.map((i) => esc(i.nameEn) + " ×" + i.qty).join(", ")}</td>
         <td>${o.etaMins} min</td>
         <td><select onchange="changeOrderStatus('${o.id}', this.value).then(loadDelivery)">
@@ -844,7 +844,7 @@ async function addRider(event) {
   }
 }
 
-// ---------- payment gateway ----------
+// payment gateway
 let currentPayment = null; // {tranId, orderId, amount, gateway, checkout}
 
 async function startGatewayPayment(orderId, gatewayName) {
@@ -915,7 +915,7 @@ function renderGatewayCheckout() {
       </div>
       <small>${esc(hints.cardHint || "")}</small>`;
   } else {
-    // sslcommerz: card othoba mobile banking, duitai demo
+    // sslcommerz diye card/mobile banking duitai hoy
     fields = `
       <label>Card number (card diye hole)<input id="gwCard" placeholder="4242 4242 4242 4242" maxlength="23"></label>
       <div class="grid2">
@@ -935,7 +935,7 @@ function renderGatewayCheckout() {
       <div class="gateway-tran">Order: <b>${esc(pay.orderId)}</b><br>
       Transaction ID: <b>${esc(pay.tranId)}</b></div>
     </div>
-    <div class="sandbox-banner">🧪 SANDBOX / TEST MODE — ${esc(pay.checkout.note || "Real taka katbe na.")}</div>
+    <div class="sandbox-banner">TEST MODE — ${esc(pay.checkout.note || "Real taka katbe na.")}</div>
     ${fields}
     <p id="gwMsg" class="msg"></p>
     <div class="gateway-actions">
@@ -948,15 +948,15 @@ function renderGatewayCheckout() {
 async function gatewayCallback(status) {
   const msg = document.getElementById("gwMsg");
   if (status === "success") {
-    // halka demo validation, jate flow ta ashol gateway er moto lage
+    // halka validation, ashol gateway er motoi flow
     const account = document.getElementById("gwAccount");
     const otp = document.getElementById("gwOtp");
     const card = document.getElementById("gwCard");
     if (account && account.value.trim() && account.value.replace(/\D/g, "").length < 11) {
-      msg.className = "msg err"; msg.textContent = "⚠️ 11 digit er mobile number din (demo)."; return;
+      msg.className = "msg err"; msg.textContent = "11 digit er mobile number din."; return;
     }
     if (otp && otp.value.trim() && otp.value.trim() !== "123456") {
-      msg.className = "msg err"; msg.textContent = "⚠️ Demo OTP hobe 123456."; return;
+      msg.className = "msg err"; msg.textContent = "Test OTP hobe 123456."; return;
     }
     if (card && card.value.trim() && card.value.replace(/\D/g, "").length < 16) {
       msg.className = "msg err"; msg.textContent = "⚠️ Card number 16 digit hote hobe. Test card: 4242 4242 4242 4242"; return;
@@ -997,7 +997,7 @@ async function gatewayCallback(status) {
   }
 }
 
-// ---------- admin: payments ----------
+// admin: payments
 async function loadAdminPayments() {
   const box = document.getElementById("adminPayments");
   if (!box) return;
@@ -1033,7 +1033,7 @@ async function loadAdminPayments() {
 }
 
 async function refundPayment(tranId) {
-  if (!confirm(tranId + " refund korben? (sandbox e real taka ferot jabe na)")) return;
+  if (!confirm(tranId + " refund korben? (test mode e real taka ferot jabe na)")) return;
   const msg = document.getElementById("adminPaymentMsg");
   try {
     const result = await api("/api/admin/payments/" + encodeURIComponent(tranId) + "/refund", { method: "POST", body: "{}" });
@@ -1046,7 +1046,7 @@ async function refundPayment(tranId) {
   }
 }
 
-// ---------- admin: gateway settings ----------
+// admin: gateway settings
 let gatewaySettingsCache = null;
 
 async function loadGatewaySettings() {
@@ -1067,7 +1067,7 @@ async function loadGatewaySettings() {
           <label class="check"><input type="checkbox" id="gw-enabled-${name}" ${gw.enabled ? "checked" : ""}> Gateway on</label>
           <label>Mode
             <select id="gw-mode-${name}">
-              <option value="sandbox" ${gw.mode === "sandbox" ? "selected" : ""}>Sandbox (test, taka katbe na)</option>
+              <option value="sandbox" ${gw.mode === "sandbox" ? "selected" : ""}>Test mode (taka katbe na)</option>
               <option value="live" ${gw.mode === "live" ? "selected" : ""}>Live (real taka, key lagbe)</option>
             </select>
           </label>
@@ -1114,7 +1114,7 @@ async function saveGatewaySetting(name) {
 
 
 
-// ---------- v1.2: rewards / account / QR / analytics ----------
+// rewards / account / QR / analytics
 async function loadZones() {
   try {
     deliveryZones = await api("/api/zones");
@@ -1270,7 +1270,7 @@ async function loadAccount() {
         return `<div class="cart-row"><span>${item ? item.icon + " " + esc(item.nameEn) : "Item " + f.menuItemId}</span>
           <button class="btn small primary" onclick="addToCart(${f.menuItemId})">➕ Cart</button></div>`;
       }).join("") : `<p class="empty">Menu te ❤️ diye favourite save korun.</p>`}
-      <h3>💾 Saved Addresses</h3>
+      <h3>Saved Addresses</h3>
       ${history.addresses.length ? history.addresses.map((a) =>
         `<div class="cart-row"><span><b>${esc(a.label)}</b>: ${esc(a.address)} ${a.isDefault ? "(default)" : ""}</span></div>`).join("")
         : `<p class="empty">Saved address nai.</p>`}
@@ -1348,7 +1348,7 @@ async function loadAdminAnalytics() {
   } catch (e) { /* admin analytics na ele baki admin cholbe */ }
 }
 
-// ---------- start ----------
+// start
 applyLang();
 saveCart();
 loadCategories().then(loadMenu).catch((err) => {

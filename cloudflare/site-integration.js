@@ -120,8 +120,8 @@ function shareBar(){
 function adminPanel(){
   var view=document.getElementById("view-admin");if(!view||document.getElementById("kkServerPanel"))return;
   var p=document.createElement("div");p.className="panel";p.id="kkServerPanel";
-  p.innerHTML="<h3>☁️ Server Orders (Real Database — Cloudflare D1)</h3>"+
-   '<p class="meta">Shob customer-er order ekhane ashbe. Admin token diye load koro — token Muse-er kache secure-e rakha ache, chaile Muse theke nao. Token ei browser-ei save thakbe.</p>'+
+  p.innerHTML="<h3>Server Orders (Real Database — Cloudflare D1)</h3>"+
+   '<p class="meta">Shob customer-er order ekhane ashbe. Admin token bosiye load koro. Token ei browser-ei save thakbe.</p>'+
    '<div class="field"><label>Admin Token</label><input id="kkAdminToken" type="password" placeholder="Admin token bosao" autocomplete="off"></div>'+
    '<button class="btn green" id="kkLoadOrders">☁️ Server Order Load Koro</button> '+
    '<span class="meta" id="kkServerMsg"></span><div id="kkServerOrders" style="margin-top:12px"></div>'+

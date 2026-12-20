@@ -151,7 +151,7 @@ export default {
        .bind(payStatus,tran,clean(b.gateway,30),ts,orderId).run();
      return json(req,{ok:true,payment:{tran_id:tran,order_id:orderId,amount,status,mode:"sandbox"}});
    }
-   // ---- admin (token) ----
+   // admin (token)
    if(path.startsWith("/api/admin/")){
      if(!isAdmin(req,env))return json(req,{ok:false,error:"admin_token_required"},401);
      if(path==="/api/admin/orders"&&req.method==="GET"){

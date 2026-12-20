@@ -1,9 +1,10 @@
 {
-  "description": "Restaurant and Food Services v1.3 - frontend, backend, database, payment gateway, WhatsApp order/chat, loyalty points, combo deals, QR table ordering, Kasba Kitchen Pro subscription",
+  "description": "Kasba Kitchen - restaurant website with menu, cart, order tracking, admin panel and payment gateway",
   "main": "backend/server.js",
   "name": "restaurant-food-services",
   "scripts": {
     "start": "node backend/server.js"
   },
-  "version": "1.3.0"
+  "version": "1.3.0",
+  "author": "Meraj"
 }

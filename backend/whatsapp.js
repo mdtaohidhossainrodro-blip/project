@@ -64,7 +64,7 @@ function waMeUrl(number, text) {
 
 function paymentLabel(order) {
   const labels = { cod: "Cash on Delivery", sslcommerz: "SSLCommerz", bkash: "bKash",
-    nagad: "Nagad", stripe: "Stripe", "card-demo": "Card (demo)" };
+    nagad: "Nagad", stripe: "Stripe", "card-demo": "Card" };
   const name = labels[order.paymentMethod] || order.paymentMethod || "Cash on Delivery";
   return name + (order.paymentStatus ? " (" + order.paymentStatus + ")" : "");
 }

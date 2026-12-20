@@ -80,7 +80,7 @@ function syncOrderPaymentStatus(order) {
 }
 
 
-// ---------- v1.2: loyalty / zones / subscription / notifications ----------
+// loyalty / zones / subscription / notifications
 function ensureCollections() {
   const d = db.data;
   ["loyaltyAccounts","loyaltyTransactions","favourites","savedAddresses","subscriptions","notifications"]
@@ -125,7 +125,7 @@ function addPoints(phone, points, type, orderId, note) {
     orderId: orderId || "", type, points, note: note || "", createdAt: new Date().toISOString() });
   return account;
 }
-// ---------- v1.3: WhatsApp ----------
+// WhatsApp
 function whatsappSettings() {
   return whatsapp.resolveSettings(db.data.whatsappSettings);
 }
@@ -314,8 +314,7 @@ function createOrder(body) {
   return { status: 201, order };
 }
 
-// ---------------- API handlers ----------------
-
+// API handlers
 async function handleApi(req, res, url) {
   const pathname = url.pathname;
   const method = req.method;
@@ -344,7 +343,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, data.vouchers.filter((v) => v.active !== false));
   }
 
-  // ---- orders ----
+  // orders
   if (pathname === "/api/orders" && method === "POST") {
     const result = createOrder(await readBody(req));
     if (result.error) return sendJson(res, result.status, { error: result.error });
@@ -452,7 +451,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, publicOrder(order));
   }
 
-  // ---- reservations ----
+  // reservations
   if (pathname === "/api/reservations" && method === "POST") {
     const body = await readBody(req);
     if (!body.customerName || !body.phone || !body.date || !body.time || !body.guests) {
@@ -496,7 +495,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, reservation);
   }
 
-  // ---- riders ----
+  // riders
   if (pathname === "/api/riders" && method === "GET") {
     return sendJson(res, 200, data.riders);
   }
@@ -526,7 +525,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, rider);
   }
 
-  // ---- reviews ----
+  // reviews
   if (pathname === "/api/reviews" && method === "GET") {
     return sendJson(res, 200, data.reviews);
   }
@@ -547,7 +546,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 201, review);
   }
 
-  // ---- payment gateway ----
+  // payment gateway
   if (pathname === "/api/payments/gateways" && method === "GET") {
     return sendJson(res, 200, gateway.publicGateways(gatewaySettings()));
   }
@@ -614,7 +613,7 @@ async function handleApi(req, res, url) {
     });
   }
 
-  // Gateway callback / IPN. Sandbox checkout screen o ekhanei result pathay.
+  // gateway callback / IPN, test checkout o ekhanei result pathay
   // Ek-i callback bar bar eleo (duplicate IPN) ekbar-i credit hobe.
   if (pathname === "/api/payments/callback" && method === "POST") {
     const body = await readBody(req);
@@ -688,7 +687,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { payment, order: order ? publicOrder(order) : null });
   }
 
-  // ---- admin: payments ----
+  // admin: payments
   if (pathname === "/api/admin/payments" && method === "GET") {
     let list = (data.payments || []).slice().reverse();
     const gatewayFilter = url.searchParams.get("gateway");
@@ -735,7 +734,7 @@ async function handleApi(req, res, url) {
     db.save();
     return sendJson(res, 200, {
       ok: true,
-      message: "Sandbox refund hoyeche: ৳" + payment.amount + " (" + payment.tranId + "). Real taka ferot jay ni, eta test mode.",
+      message: "Test refund hoyeche: ৳" + payment.amount + " (" + payment.tranId + "). Real taka ferot jay ni, eta test mode.",
       payment, order: order ? publicOrder(order) : null
     });
   }
@@ -773,7 +772,7 @@ async function handleApi(req, res, url) {
   }
 
 
-  // ---- v1.2: zones / combos / offers / tables / upsell ----
+  // zones / combos / offers / tables / upsell
   if (pathname === "/api/zones" && method === "GET") { ensureCollections(); return sendJson(res, 200, data.deliveryZones); }
   if (pathname === "/api/tables" && method === "GET") { ensureCollections(); return sendJson(res, 200, data.restaurantTables); }
   if (pathname === "/api/combos" && method === "GET") {
@@ -796,7 +795,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, suggestions);
   }
 
-  // ---- v1.2: loyalty / favourites / addresses / history / subscription ----
+  // loyalty / favourites / addresses / history / subscription
   const loyaltyMatch = pathname.match(/^\/api\/loyalty\/([^/]+)$/);
   if (loyaltyMatch && method === "GET") {
     const phone = decodeURIComponent(loyaltyMatch[1]);
@@ -890,16 +889,16 @@ async function handleApi(req, res, url) {
     if (!body.phone) return sendJson(res, 400, { error: "Phone lagbe." });
     if (!plan) return sendJson(res, 400, { error: "Plan thik na." });
     const existing = activeSubscription(body.phone);
-    if (existing) return sendJson(res, 200, Object.assign({}, existing, { message: "Pro subscription age thekei active ache (demo)." }));
+    if (existing) return sendJson(res, 200, Object.assign({}, existing, { message: "Pro subscription age thekei active ache." }));
     const now = new Date();
     const sub = { id: data.nextSubscriptionId++, phone: body.phone, customerName: body.customerName || "",
       plan: plan.id, price: plan.price, status: "active", startsAt: now.toISOString(),
       endsAt: new Date(now.getTime() + plan.days * 86400000).toISOString(), createdAt: now.toISOString() };
     data.subscriptions.push(sub);
     ensureLoyalty(body.phone, body.customerName || "");
-    notify(body.phone, "", "Kasba Kitchen Pro active (demo)! Ekhon sob delivery FREE. Meyad: " + sub.endsAt.slice(0, 10));
+    notify(body.phone, "", "Kasba Kitchen Pro active! Ekhon sob delivery FREE. Meyad: " + sub.endsAt.slice(0, 10));
     db.save();
-    return sendJson(res, 201, Object.assign({}, sub, { message: "Kasba Kitchen Pro active hoyeche (demo, real taka kate ni). Sob delivery ekhon FREE!" }));
+    return sendJson(res, 201, Object.assign({}, sub, { message: "Kasba Kitchen Pro active hoyeche (test mode, real taka kate ni). Sob delivery ekhon FREE!" }));
   }
   if (pathname === "/api/notifications" && method === "GET") {
     ensureCollections();
@@ -912,7 +911,7 @@ async function handleApi(req, res, url) {
   }
 
 
-  // ---- v1.3: WhatsApp ----
+  // WhatsApp
   // Public: shudhu number + enabled (wa.me link er jonno). Kono secret nai ekhane.
   if (pathname === "/api/whatsapp/settings" && method === "GET") {
     const settings = whatsappSettings();
@@ -1032,7 +1031,7 @@ async function handleApi(req, res, url) {
       orderId: order.id, text, url: whatsapp.waMeUrl(settings.number, text) });
   }
 
-  // ---- admin: analytics / CRM ----
+  // admin: analytics / CRM
   if (pathname === "/api/admin/analytics" && method === "GET") {
     ensureCollections();
     const peakHours = Array.from({ length: 24 }, (_, hour) => ({ hour, orders: 0, sales: 0 }));
@@ -1086,7 +1085,7 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, data.notifications.slice().reverse().slice(0, 100));
   }
 
-  // ---- admin ----
+  // admin
   if (pathname === "/api/admin/menu" && method === "GET") {
     return sendJson(res, 200, data.menuItems);
   }
@@ -1170,8 +1169,7 @@ async function handleApi(req, res, url) {
   return sendJson(res, 404, { error: "Ei API endpoint nai: " + method + " " + pathname });
 }
 
-// ---------------- static frontend ----------------
-
+// static frontend
 function serveStatic(req, res, url) {
   let filePath = url.pathname === "/" ? "/index.html" : url.pathname;
   filePath = path.join(frontendFolder, path.normalize(filePath));

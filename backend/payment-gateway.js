@@ -1,8 +1,8 @@
 // Payment gateway module: SSLCommerz, bKash, Nagad, Stripe
 //
 // IMPORTANT (sotto kotha):
-// - Default mode = "sandbox". Sandbox e kono real taka kate na, baire kono
-//   API call o hoy na. Website er vitorei ekta demo gateway checkout page
+// - Default mode = "sandbox" (test). Ete real taka kate na, baire kono
+//   API call o hoy na. Website er vitorei gateway checkout page
 //   dekhay, jekhane Success / Fail / Cancel chap diye puro flow test kora jay.
 // - "live" mode e real taka nite hole prottek gateway er merchant account
 //   theke paoa key lagbe (README.md te step deoa ache). Key na thakle live
@@ -183,7 +183,7 @@ function httpsPost(hostname, pathName, headers, body) {
 
 // ------------------------------------------------------------------
 // Payment session toiri kora.
-// Sandbox: website er demo checkout screen er info ferot dey (bairer call nai).
+// test mode: website er checkout screen er info ferot dey, baire call jay na
 // Live: key thakle ashol gateway API call kore redirect URL ney;
 //       key na thakle clear error - mittha success kokhono na.
 // ------------------------------------------------------------------
@@ -200,19 +200,19 @@ async function createSession({ gateway, method, order, tranId, settings, baseUrl
       method: method || info.methods[0],
       checkout: {
         type: "sandbox",
-        title: info.name + " Sandbox Checkout",
-        note: "Eta TEST mode. Real taka katbe na. Niche demo info diye Success / Fail / Cancel test korun.",
+        title: info.name + " Payment (Test Mode)",
+        note: "Eta test mode. Real taka katbe na. Niche test info diye Success / Fail / Cancel try korun.",
         testHints: sandboxHints(gateway)
       }
     };
   }
 
-  // ---- live mode ----
+  // live mode
   const missing = info.requiredLiveKeys.filter((k) => !cfg[k]);
   if (missing.length) {
     return {
       error: info.name + " LIVE mode e ache kintu key deoa nai (" + missing.join(", ") +
-        "). README.md dekhe merchant key boshan, othoba Admin Panel theke Sandbox mode e ferot jan. " +
+        "). README.md dekhe merchant key boshan, othoba Admin Panel theke test mode e ferot jan. " +
         "Key chara real payment neoa jabe na."
     };
   }
@@ -227,7 +227,7 @@ async function createSession({ gateway, method, order, tranId, settings, baseUrl
       // mittha success na dekhiye clear kotha bola hocche.
       return {
         error: "Nagad LIVE session ekhono chalu kora hoyni (Nagad er RSA signature setup lagbe). " +
-          "Ekhon SSLCommerz diye Nagad payment nin, othoba Nagad Sandbox mode e test korun."
+          "Ekhon SSLCommerz diye Nagad payment nin, othoba Nagad test mode e try korun."
       };
     }
   } catch (err) {
@@ -241,18 +241,18 @@ function sandboxHints(gateway) {
     return {
       accountLabel: "bKash number",
       accountPlaceholder: "01XXXXXXXXX",
-      accountHint: "Jekono 11 digit er number din (demo)",
-      otpHint: "Demo OTP: 123456",
-      pinHint: "Demo PIN: jekono 5 digit"
+      accountHint: "Jekono 11 digit er number din",
+      otpHint: "Test OTP: 123456",
+      pinHint: "Test PIN: jekono 5 digit"
     };
   }
   if (gateway === "nagad") {
     return {
       accountLabel: "Nagad number",
       accountPlaceholder: "01XXXXXXXXX",
-      accountHint: "Jekono 11 digit er number din (demo)",
-      otpHint: "Demo OTP: 123456",
-      pinHint: "Demo PIN: jekono 4 digit"
+      accountHint: "Jekono 11 digit er number din",
+      otpHint: "Test OTP: 123456",
+      pinHint: "Test PIN: jekono 4 digit"
     };
   }
   if (gateway === "stripe") {
@@ -262,10 +262,10 @@ function sandboxHints(gateway) {
   }
   // sslcommerz
   return {
-    cardHint: "Test card: 4242 4242 4242 4242, othoba bKash/Nagad number diye demo",
+    cardHint: "Test card: 4242 4242 4242 4242, othoba bKash/Nagad number diye test",
     accountLabel: "Mobile banking number (bKash/Nagad hole)",
     accountPlaceholder: "01XXXXXXXXX",
-    otpHint: "Demo OTP: 123456"
+    otpHint: "Test OTP: 123456"
   };
 }
 

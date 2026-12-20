@@ -115,7 +115,7 @@ const restaurantTables = Array.from({ length: 12 }, (_, i) => ({
   qrCode: "TABLE-" + (i + 1)
 }));
 
-// Kasba Kitchen Pro subscription (pandapro style, demo)
+// Kasba Kitchen Pro subscription
 const subscriptionPlans = [
   { id: "pro-monthly", nameEn: "Kasba Kitchen Pro (Monthly)", nameBn: "কসবা কিচেন প্রো (মাসিক)", price: 199, days: 30, benefits: "Free delivery on all orders, member-only offers, priority kitchen queue" },
   { id: "pro-yearly", nameEn: "Kasba Kitchen Pro (Yearly)", nameBn: "কসবা কিচেন প্রো (বার্ষিক)", price: 1499, days: 365, benefits: "Free delivery all year, member-only offers, priority kitchen queue, birthday treat" }

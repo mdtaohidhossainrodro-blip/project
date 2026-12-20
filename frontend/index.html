@@ -21,48 +21,48 @@
     <button onclick="showView('home')" data-bn="মেনু" data-en="Menu">মেনু</button>
     <button onclick="showView('track')" data-bn="অর্ডার ট্র্যাক" data-en="Track Order">অর্ডার ট্র্যাক</button>
     <button onclick="showView('reserve')" data-bn="টেবিল বুকিং" data-en="Reservation">টেবিল বুকিং</button>
-    <button onclick="showView('account')">⭐ Rewards</button>
-    <button onclick="showView('qr')">📷 QR Table</button>
+    <button onclick="showView('account')">Rewards</button>
+    <button onclick="showView('qr')">QR Table</button>
     <button onclick="showView('admin')">Admin</button>
     <button onclick="showView('delivery')">Food Service</button>
   </nav>
   <div class="top-actions">
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
-    <button class="cart-btn" onclick="showView('cart')">🛒 <span data-bn="কার্ট" data-en="Cart">কার্ট</span> <b id="cartCount">0</b></button>
+    <button class="cart-btn" onclick="showView('cart')"><span data-bn="কার্ট" data-en="Cart">কার্ট</span> <b id="cartCount">0</b></button>
   </div>
 </header>
 
-<!-- ============ HOME / MENU ============ -->
+<!-- HOME / MENU -->
 <main id="view-home" class="view active">
   <section class="hero">
     <div>
-      <h1 data-bn="গরম গরম খাবার, দরজায় পৌঁছে যাবে 🚀" data-en="Hot fresh food, delivered to your door 🚀">গরম গরম খাবার, দরজায় পৌঁছে যাবে 🚀</h1>
-      <p data-bn="বিরিয়ানি, বার্গার, পিজ্জা, বাংলা থালি — ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। WELCOME10 কোডে ১০% ছাড়!" data-en="Biryani, burger, pizza, Bangla thali — COD, bKash, Nagad. Use WELCOME10 for 10% off!">বিরিয়ানি, বার্গার, পিজ্জা, বাংলা থালি — ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। WELCOME10 কোডে ১০% ছাড়!</p>
+      <h1 data-bn="কসবায় গরম খাবার, বাসায় বসেই অর্ডার করুন" data-en="Hot food in Kasba, order from home">কসবায় গরম খাবার, বাসায় বসেই অর্ডার করুন</h1>
+      <p data-bn="আমরা কসবা থেকেই রান্না করি। ক্যাশ অন ডেলিভারি আছে, WELCOME10 কোডে ১০% ছাড়ও পাবেন।" data-en="We cook right here in Kasba. Cash on delivery available, use WELCOME10 for 10% off.">আমরা কসবা থেকেই রান্না করি। ক্যাশ অন ডেলিভারি আছে, WELCOME10 কোডে ১০% ছাড়ও পাবেন।</p>
       <div class="hero-badges">
-        <span>⏱️ 30-45 min</span><span>🛵 Zone delivery ৳40+</span><span>⭐ Loyalty points</span><span>🎁 Combo deals</span><span>👑 Kasba Kitchen Pro = FREE delivery</span>
+        <span>30-45 min delivery</span><span>Zone delivery ৳40 theke</span><span>Loyalty points</span><span>Combo deals</span>
       </div>
     </div>
     <div class="hero-art">🍛🍔🍕</div>
   </section>
 
   <section class="flash-box">
-    <div><b>⚡ Flash Offer — Combo Deals</b> <span id="flashCountdown" class="flash-count">--:--:--</span><br>
+    <div><b>Ajker Combo Offer</b> <span id="flashCountdown" class="flash-count">--:--:--</span><br>
     <small>Ajker moddhei order korun! Combo te boro discount.</small></div>
-    <button class="btn primary" onclick="setCategory(7)">🎁 Combo dekhun</button>
+    <button class="btn primary" onclick="setCategory(7)">Combo dekhun</button>
   </section>
   <div id="comboStrip" class="combo-strip"></div>
   <section class="pro-box">
-    <div><b>👑 Kasba Kitchen Pro</b> — ৳199/month e sob delivery FREE + member offer (demo)</div>
+    <div><b>Kasba Kitchen Pro</b> — ৳199/month e sob delivery FREE + member offer</div>
     <button class="btn" onclick="showView('account')">Pro nin</button>
   </section>
 
   <section class="toolbar">
-    <input id="searchBox" type="search" placeholder="🔍 খাবার খুঁজুন / Search food (biryani, burger...)" oninput="loadMenu()">
+    <input id="searchBox" type="search" placeholder="খাবার খুঁজুন / Search food" oninput="loadMenu()">
     <label class="check"><input type="checkbox" id="vegOnly" onchange="loadMenu()"> <span data-bn="শুধু ভেজ" data-en="Veg only">শুধু ভেজ</span></label>
     <select id="sortBox" onchange="loadMenu()">
-      <option value="popular">⭐ Popular</option>
-      <option value="low">💰 Price: Low to High</option>
-      <option value="high">💰 Price: High to Low</option>
+      <option value="popular">Popular</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
     </select>
   </section>
 
@@ -70,7 +70,7 @@
   <div id="menuGrid" class="menu-grid"><p class="loading">Menu load hocche...</p></div>
 
   <section class="reviews-box">
-    <h2 data-bn="⭐ কাস্টমার রিভিউ" data-en="⭐ Customer Reviews">⭐ কাস্টমার রিভিউ</h2>
+    <h2 data-bn="কাস্টমার রিভিউ" data-en="Customer Reviews">কাস্টমার রিভিউ</h2>
     <div id="reviewList"></div>
     <form id="reviewForm" onsubmit="submitReview(event)">
       <input id="reviewName" placeholder="আপনার নাম / Your name" required>
@@ -84,9 +84,9 @@
   </section>
 </main>
 
-<!-- ============ CART + CHECKOUT ============ -->
+<!-- CART + CHECKOUT -->
 <main id="view-cart" class="view">
-  <h2 class="page-title">🛒 <span data-bn="আপনার কার্ট ও চেকআউট" data-en="Your Cart & Checkout">আপনার কার্ট ও চেকআউট</span></h2>
+  <h2 class="page-title"><span data-bn="আপনার কার্ট ও চেকআউট" data-en="Your Cart & Checkout">আপনার কার্ট ও চেকআউট</span></h2>
   <div class="two-col">
     <section class="card">
       <div id="cartItems"></div>
@@ -104,39 +104,39 @@
         <label>মোবাইল / Phone *<input id="coPhone" required placeholder="01XXXXXXXXX" pattern="[0-9+ -]{10,15}"></label>
         <label>ঠিকানা / Address *<textarea id="coAddress" required placeholder="বাসা/হোল্ডিং, রোড, এলাকা, উপজেলা"></textarea></label>
         <label>নোট / Note<input id="coNote" placeholder="কম ঝাল, বেশি পেঁয়াজ... (optional)"></label>
-        <h4>📦 Order Type</h4>
+        <h4>Order Type</h4>
         <div class="grid2">
           <label>ধরন / Type
             <select id="coOrderType" onchange="orderTypeChanged()">
-              <option value="delivery">🛵 Delivery</option>
-              <option value="pickup">🥡 Pickup (nije niye jabo)</option>
-              <option value="dine_in">🍽️ Dine-in (table e boshe)</option>
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup (nije niye jabo)</option>
+              <option value="dine_in">Dine-in (table e boshe)</option>
             </select></label>
           <label id="zoneWrap">Delivery Zone
             <select id="coZone" onchange="renderSummary()"></select></label>
         </div>
         <div class="grid2">
-          <label>⏰ Scheduled / Pre-order time (optional)<input id="coScheduled" type="datetime-local"></label>
+          <label>Scheduled / Pre-order time (optional)<input id="coScheduled" type="datetime-local"></label>
           <label id="tableWrap" style="display:none">Table No<input id="coTableNo" type="number" min="1" max="12" placeholder="5"></label>
         </div>
-        <label>💾 Saved Address<select id="coSavedAddress" onchange="useSavedAddress()"><option value="">— saved address select korun —</option></select></label>
+        <label>Saved Address<select id="coSavedAddress" onchange="useSavedAddress()"><option value="">— saved address select korun —</option></select></label>
         <div class="grid2">
-          <label>⭐ Loyalty point redeem (1 point = ৳1)<input id="coRedeem" type="number" min="0" value="0" oninput="renderSummary()"></label>
-          <label>🛵 Rider Tip ৳<select id="coTip" onchange="renderSummary()"><option value="0">No tip</option><option value="20">৳20</option><option value="30">৳30</option><option value="50">৳50</option><option value="100">৳100</option></select></label>
+          <label>Loyalty point redeem (1 point = ৳1)<input id="coRedeem" type="number" min="0" value="0" oninput="renderSummary()"></label>
+          <label>Rider Tip ৳<select id="coTip" onchange="renderSummary()"><option value="0">No tip</option><option value="20">৳20</option><option value="30">৳30</option><option value="50">৳50</option><option value="100">৳100</option></select></label>
         </div>
-        <label>🎁 Referral Code (bondhur code, first order e 50 point)<input id="coReferral" placeholder="KASBA-XXXXXX"></label>
+        <label>Referral Code (bondhur code, first order e 50 point)<input id="coReferral" placeholder="KASBA-XXXXXX"></label>
         <p id="loyaltyHint" class="msg"></p>
         <h4 data-bn="পেমেন্ট গেটওয়ে" data-en="Payment Gateway">পেমেন্ট গেটওয়ে</h4>
         <div id="gatewayOptions">
-          <label class="radio"><input type="radio" name="pay" value="cod" checked> 💵 Cash on Delivery (ক্যাশ অন ডেলিভারি)</label>
-          <label class="radio"><input type="radio" name="pay" value="sslcommerz"> 💳 SSLCommerz <small>Card + bKash + Nagad + Bank</small> <span class="gw-mode" data-gw-mode="sslcommerz"></span></label>
-          <label class="radio"><input type="radio" name="pay" value="bkash"> 📱 bKash <span class="gw-mode" data-gw-mode="bkash"></span></label>
-          <label class="radio"><input type="radio" name="pay" value="nagad"> 📱 Nagad <span class="gw-mode" data-gw-mode="nagad"></span></label>
-          <label class="radio"><input type="radio" name="pay" value="stripe"> 💳 Stripe <small>International Card</small> <span class="gw-mode" data-gw-mode="stripe"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="cod" checked> Cash on Delivery (ক্যাশ অন ডেলিভারি)</label>
+          <label class="radio"><input type="radio" name="pay" value="sslcommerz"> SSLCommerz <small>Card + bKash + Nagad + Bank</small> <span class="gw-mode" data-gw-mode="sslcommerz"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="bkash"> bKash <span class="gw-mode" data-gw-mode="bkash"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="nagad"> Nagad <span class="gw-mode" data-gw-mode="nagad"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="stripe"> Stripe <small>International Card</small> <span class="gw-mode" data-gw-mode="stripe"></span></label>
         </div>
         <div id="payExtra"></div>
-        <button class="btn primary big" type="submit" data-bn="✅ অর্ডার করুন" data-en="✅ Place Order">✅ অর্ডার করুন</button>
-        <button class="btn whatsapp big" type="button" id="waOrderBtn" onclick="orderOnWhatsApp()">💬 Order on WhatsApp</button>
+        <button class="btn primary big" type="submit" data-bn="অর্ডার করুন" data-en="Place Order">অর্ডার করুন</button>
+        <button class="btn whatsapp big" type="button" id="waOrderBtn" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
         <p><small>WhatsApp e order korle puro order (item, total, name, phone, address) message akare restaurant er WhatsApp e jabe. Send chap ta apnakei dite hobe.</small></p>
       </form>
       <p id="orderMsg" class="msg"></p>
@@ -144,17 +144,17 @@
   </div>
 </main>
 
-<!-- ============ PAYMENT GATEWAY CHECKOUT (sandbox) ============ -->
+<!-- PAYMENT GATEWAY CHECKOUT (sandbox) -->
 <main id="view-gateway" class="view">
-  <h2 class="page-title">🔐 <span data-bn="পেমেন্ট গেটওয়ে" data-en="Payment Gateway">পেমেন্ট গেটওয়ে</span></h2>
+  <h2 class="page-title"><span data-bn="পেমেন্ট গেটওয়ে" data-en="Payment Gateway">পেমেন্ট গেটওয়ে</span></h2>
   <section class="card narrow gateway-card" id="gatewayBox">
     <p class="empty">Payment load hocche...</p>
   </section>
 </main>
 
-<!-- ============ TRACK ============ -->
+<!-- TRACK -->
 <main id="view-track" class="view">
-  <h2 class="page-title">📦 <span data-bn="অর্ডার ট্র্যাক করুন" data-en="Track Your Order">অর্ডার ট্র্যাক করুন</span></h2>
+  <h2 class="page-title"><span data-bn="অর্ডার ট্র্যাক করুন" data-en="Track Your Order">অর্ডার ট্র্যাক করুন</span></h2>
   <section class="card narrow">
     <form onsubmit="trackOrder(event)">
       <label>Order ID<input id="trackId" placeholder="ORD-1001"></label>
@@ -166,9 +166,9 @@
   </section>
 </main>
 
-<!-- ============ RESERVATION ============ -->
+<!-- RESERVATION -->
 <main id="view-reserve" class="view">
-  <h2 class="page-title">🪑 <span data-bn="টেবিল রিজার্ভেশন" data-en="Table Reservation">টেবিল রিজার্ভেশন</span></h2>
+  <h2 class="page-title"><span data-bn="টেবিল রিজার্ভেশন" data-en="Table Reservation">টেবিল রিজার্ভেশন</span></h2>
   <section class="card narrow">
     <form onsubmit="bookTable(event)">
       <label>নাম / Name *<input id="rsvName" required></label>
@@ -191,7 +191,7 @@
   </section>
 </main>
 
-<!-- ============ ACCOUNT / REWARDS ============ -->
+<!-- ACCOUNT / REWARDS -->
 <main id="view-account" class="view">
   <h2 class="page-title">⭐ My Rewards & Account</h2>
   <section class="card narrow">
@@ -201,13 +201,13 @@
     <div id="accountBox"></div>
   </section>
   <section class="card narrow">
-    <h3>👑 Kasba Kitchen Pro Subscription (demo)</h3>
-    <p><small>Pro nile sob delivery FREE, member offer, priority kitchen queue. Demo mode e real taka katbe na.</small></p>
+    <h3>Kasba Kitchen Pro Subscription</h3>
+    <p><small>Pro nile sob delivery FREE, member offer, priority kitchen queue. Ekhon test mode, real taka katbe na.</small></p>
     <div id="planBox"></div>
     <p id="subMsg" class="msg"></p>
   </section>
   <section class="card narrow">
-    <h3>💾 Saved Address jog korun</h3>
+    <h3>Saved Address jog korun</h3>
     <label>Label<input id="addrLabel" placeholder="Home / Office"></label>
     <label>Address<textarea id="addrText" placeholder="Basa, road, area"></textarea></label>
     <label>Zone<select id="addrZone"></select></label>
@@ -216,9 +216,9 @@
   </section>
 </main>
 
-<!-- ============ QR TABLE ORDERING ============ -->
+<!-- QR TABLE ORDERING -->
 <main id="view-qr" class="view">
-  <h2 class="page-title">📷 QR Table Ordering</h2>
+  <h2 class="page-title">QR Table Ordering</h2>
   <section class="card narrow" style="text-align:center">
     <div class="qr-art" id="qrArt">▦</div>
     <p><b>Table e boshe QR scan kore order korun</b><br>
@@ -234,19 +234,19 @@
   </section>
 </main>
 
-<!-- ============ ADMIN ============ -->
+<!-- ADMIN -->
 <main id="view-admin" class="view">
-  <h2 class="page-title">🛠️ Admin Panel</h2>
+  <h2 class="page-title">Admin Panel</h2>
   <div id="statsGrid" class="stats-grid"></div>
 
   <section class="card">
-    <h3>📦 Orders <button class="btn small" onclick="loadAdmin()">↻ Refresh</button></h3>
+    <h3>Orders <button class="btn small" onclick="loadAdmin()">↻ Refresh</button></h3>
     <div id="adminOrders" class="table-wrap"></div>
   </section>
 
   <div class="two-col">
     <section class="card">
-      <h3>➕ Add Menu Item</h3>
+      <h3>Add Menu Item</h3>
       <form onsubmit="addMenuItem(event)">
         <label>Name (EN) *<input id="amNameEn" required placeholder="Chicken Biryani"></label>
         <label>Name (BN)<input id="amNameBn" placeholder="চিকেন বিরিয়ানি"></label>
@@ -266,13 +266,13 @@
       <p id="adminMenuMsg" class="msg"></p>
     </section>
     <section class="card">
-      <h3>🍽️ Menu Items (available on/off, price edit)</h3>
+      <h3>Menu Items (available on/off, price edit)</h3>
       <div id="adminMenuList" class="admin-menu-list"></div>
     </section>
   </div>
 
   <section class="card">
-    <h3>💳 Payments (Payment Gateway) <button class="btn small" onclick="loadAdminPayments()">↻ Refresh</button></h3>
+    <h3>Payments (Payment Gateway) <button class="btn small" onclick="loadAdminPayments()">↻ Refresh</button></h3>
     <div id="paymentTotals" class="payment-totals"></div>
     <div class="inline-form" style="margin:10px 0">
       <select id="payFilterGateway" onchange="loadAdminPayments()">
@@ -290,15 +290,15 @@
   </section>
 
   <section class="card">
-    <h3>⚙️ Gateway Settings (SSLCommerz / bKash / Nagad / Stripe)</h3>
-    <p><small>Sandbox mode e real taka kate na. Live mode e merchant key lagbe — key environment
+    <h3>Gateway Settings (SSLCommerz / bKash / Nagad / Stripe)</h3>
+    <p><small>Test mode e real taka kate na. Live mode e merchant key lagbe — key environment
     variable e rakha sobcheye safe (README.md dekhun). Ekhane save kora secret key mask kore dekhano hoy.</small></p>
     <div id="gatewaySettings"></div>
     <p id="gatewaySettingsMsg" class="msg"></p>
   </section>
 
   <section class="card">
-    <h3>💬 WhatsApp Settings</h3>
+    <h3>WhatsApp Settings</h3>
     <p><small>Restaurant er WhatsApp number ekhane bosan — customer ra floating button, cart er
     "Order on WhatsApp", tracking er help link diye sorasori apnar WhatsApp e message pathate parbe
     (wa.me click-to-chat, kono API key lage na). Number na bosale WhatsApp button kaj korbe na.</small></p>
@@ -307,26 +307,26 @@
   </section>
 
   <section class="card">
-    <h3>📊 Analytics (peak hour, top item, order type, zone)</h3>
+    <h3>Analytics (peak hour, top item, order type, zone)</h3>
     <div id="adminAnalytics"></div>
   </section>
   <section class="card">
-    <h3>👥 Customers CRM (tier: New / Regular / VIP)</h3>
+    <h3>Customers CRM (tier: New / Regular / VIP)</h3>
     <div id="adminCustomers" class="table-wrap"></div>
   </section>
   <section class="card">
-    <h3>💬 Notification Log (WhatsApp template + wa.me link / SMS simulation)</h3>
+    <h3>Notification Log (WhatsApp template + wa.me link / SMS simulation)</h3>
     <div id="adminNotifications" class="table-wrap"></div>
   </section>
   <section class="card">
-    <h3>🪑 Reservations</h3>
+    <h3>Reservations</h3>
     <div id="adminReservations" class="table-wrap"></div>
   </section>
 </main>
 
-<!-- ============ DELIVERY ============ -->
+<!-- DELIVERY -->
 <main id="view-delivery" class="view">
-  <h2 class="page-title">👨‍🍳 Food Service Panel</h2>
+  <h2 class="page-title">Food Service Panel</h2>
   <section class="card">
     <h3>Riders <button class="btn small" onclick="loadDelivery()">↻ Refresh</button></h3>
     <div id="riderList" class="rider-grid"></div>
@@ -339,18 +339,18 @@
     <p id="riderMsg" class="msg"></p>
   </section>
   <section class="card">
-    <h3>🍽️ Kitchen Queue (QR table + scheduled + dine-in order age)</h3>
+    <h3>Kitchen Queue (QR table + scheduled + dine-in order age)</h3>
     <div id="kitchenQueue" class="table-wrap"></div>
   </section>
   <section class="card">
-    <h3>📦 Active Orders (assign rider / delivered mark)</h3>
+    <h3>Active Orders (assign rider / delivered mark)</h3>
     <div id="deliveryOrders" class="table-wrap"></div>
   </section>
 </main>
 
 <footer>
   <p>🍽️ Restaurant and Food Services — Kasba, Brahmanbaria | 📞 01711-000000 | Open 10 AM – 11 PM</p>
-  <p><small>v1.3 — WhatsApp order/chat, loyalty points, combo deals, QR table ordering, Kasba Kitchen Pro, payment gateway (sandbox). Real taka katbe na.</small></p>
+  <p><small>© 2026 Kasba Kitchen. Developed by Meraj.</small></p>
 </footer>
 
 <button id="waFloat" class="wa-float" onclick="openWhatsAppChat()" title="WhatsApp e message korun" aria-label="WhatsApp chat">💬<span>WhatsApp</span></button>
